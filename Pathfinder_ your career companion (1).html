@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pathfinder: your career companion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F1F5F7;--card:#fff;--ink:#14212B;--mute:#5B6B77;--line:#D5DEE4;--acc:#0B7A85;--accs:#D9EFF1;--sun:#F2B632;--sunt:#3a2a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E181F;--card:#16252F;--ink:#E8EFF3;--mute:#9DB0BC;--line:#2A3D49;--acc:#4CC3CE;--accs:#12363C;--sun:#F2B632;--sunt:#2a1f00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E181F;--card:#16252F;--ink:#E8EFF3;--mute:#9DB0BC;--line:#2A3D49;--acc:#4CC3CE;--accs:#12363C;--sun:#F2B632;--sunt:#2a1f00;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Public Sans",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 18px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,8vw,2.9rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:800}h3{font-size:1.1rem;font-weight:600}
+p{margin:.5em 0}.mute{color:var(--mute)}.brand{font:800 1.05rem "Bricolage Grotesque",sans-serif;color:var(--acc);margin-bottom:28px}
+button,select{font:inherit;color:inherit}
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;margin:10px 0;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);outline:none}
+.btn b{display:block;font-weight:600}.pri{background:var(--acc);color:#fff;border-color:var(--acc);text-align:center;font-weight:600;width:auto;display:inline-block;padding:11px 20px;border-radius:999px}
+:root[data-theme="dark"] .pri{color:#06262a}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pri{color:#06262a}}
+.link{background:none;border:0;color:var(--acc);padding:6px 0;cursor:pointer;text-decoration:underline;font-weight:500}
+select{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;margin:4px 0 12px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.match{display:flex;gap:12px;align-items:flex-start}.match .em{font-size:1.8rem}.tag{font-size:.8rem;background:var(--sun);color:var(--sunt);border-radius:999px;padding:1px 9px;font-weight:600;margin-left:6px}
+.here{background:var(--sun);color:var(--sunt);border-radius:16px;padding:16px 18px;margin:18px 0}
+.here h3{margin-bottom:4px}.here .btn2{background:var(--sunt);color:var(--sun);border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;margin-top:8px}
+.here a{color:var(--sunt);font-weight:600}
+.trail{position:relative;margin:20px 0 0 12px;padding-left:22px;border-left:3px dashed var(--line)}
+.ph{position:relative;margin-bottom:14px}.ph::before{content:"";position:absolute;left:-32px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.ph.cur::before{border-color:var(--sun);background:var(--sun)}.ph.ok::before{border-color:var(--acc);background:var(--acc)}
+summary{cursor:pointer;font:600 1.05rem "Bricolage Grotesque",sans-serif;padding:4px 0}
+.t{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.t input{margin-top:5px;accent-color:var(--acc);width:18px;height:18px;flex:none}
+.t.d span.x{text-decoration:line-through;color:var(--mute)}.ls{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:3px;font-size:.9rem}.ls a{color:var(--acc)}
+.note{background:var(--accs);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.95rem}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body><main id="app"></main>
+<script>
+var TN={tech:"building things",data:"patterns and numbers",design:"visual creativity",biz:"leading and organising",bio:"how living things work",write:"words and ideas"};
+var Q=[["What would you happily spend a free Saturday on?",[["Building or fixing something with code or gadgets","tech"],["Digging into numbers, scores or patterns","data"],["Making posters, reels or sketches","design"],["Running an event or selling something","biz"]]],
+["Which school moment felt best?",[["Cracking a tough puzzle or maths problem","data"],["Getting my essay or speech praised","write"],["Watching a science experiment work","bio"],["Leading a team project","biz"]]],
+["Friends come to you for…",[["Fixing their phone or laptop","tech"],["Honest advice and the right words","write"],["Making things look good","design"],["Plans and getting things done","biz"]]],
+["Which headline would you click first?",[["New AI model beats humans at exams","data"],["How a startup got its first million users","biz"],["Breakthrough in treating a disease","bio"],["Why this app feels so good to use","design"]]],
+["How do you like to work?",[["Alone, deep in one problem","tech"],["With people, trading ideas","write"],["Polishing until it looks right","design"],["With numbers and evidence","data"]]]];
+var C={sw:{n:"Software developer",e:"💻",w:{tech:2,design:.4},d:"Build apps, websites and systems that people use every day.",c:"programming",q:"software developer",sk:["Python or JavaScript basics","Data structures and algorithms","Git and GitHub","One framework (React or Node)"],pr:["A personal portfolio site","An expense tracker with login","A tool your own college needs (timetable, notes, events)"]},
+da:{n:"Data and AI",e:"📊",w:{data:2,tech:1},d:"Turn raw data into decisions, predictions and smart products.",c:"data science",q:"data analyst",sk:["Python and Pandas","SQL","Statistics basics","Intro to machine learning"],pr:["Analyse a dataset you care about (cricket, movies, city data)","A dashboard in Power BI or Tableau","A small ML model with a simple web demo"]},
+ux:{n:"UX and product designer",e:"🎨",w:{design:2,write:.5},d:"Design how products look, feel and flow for real users.",c:"UX design",q:"ui ux designer",sk:["Design basics (layout, colour, type)","Figma","User research basics","Prototyping"],pr:["Redesign an app you use daily, with before and after","A mobile app case study with user interviews","A design system for a college club"]},
+pm:{n:"Product and business",e:"🚀",w:{biz:2,write:1,data:.5},d:"Decide what to build, for whom, and how it grows.",c:"product management",q:"business analyst",sk:["How products are built (basics)","Excel and simple analytics","Writing clear one-page proposals","Market research"],pr:["Run a small campus event or sale end to end","Write a product teardown of an app you love","Launch a tiny side project and get 20 real users"]},
+cg:{n:"Content and growth",e:"✍️",w:{write:2,biz:1,design:.5},d:"Tell stories and grow audiences for brands, products and causes.",c:"digital marketing",q:"content marketing",sk:["Writing for the web","Social media and SEO basics","Video or graphics basics","Analytics"],pr:["Start a niche blog or newsletter","Run a page and grow it to 500 followers","Create a campaign for a local business"]}};
+var ST={pcm:{n:"Science: PCM",e:"⚙️",w:{tech:2,data:1.5},d:"Physics, Chemistry, Maths.",o:"Engineering (JEE, state CETs), computer science, data and AI, architecture (NATA), defence (NDA).",t:["Khan Academy maths sample","https://www.khanacademy.org/math"]},
+pcb:{n:"Science: PCB",e:"🧬",w:{bio:2.5},d:"Physics, Chemistry, Biology.",o:"Medicine and dental (NEET), pharmacy, biotech, nursing, life-science research.",t:["Khan Academy biology sample","https://www.khanacademy.org/science/biology"]},
+com:{n:"Commerce",e:"📈",w:{biz:2,data:1},d:"Accountancy, Business Studies, Economics.",o:"CA, CMA, CS, BBA, B.Com, economics, finance, entrepreneurship.",t:["Economics sample class","https://www.youtube.com/results?search_query=class+11+economics+introduction"]},
+hum:{n:"Humanities",e:"🏛️",w:{write:2,design:1.5},d:"History, Political Science, Psychology, Languages.",o:"Law (CLAT), design (UCEED, NID, NIFT), journalism, psychology, civil services, liberal arts (CUET).",t:["Psychology sample class","https://www.youtube.com/results?search_query=introduction+to+psychology+lecture"]}};
+var S=load()||{step:"welcome",done:{}};
+function load(){try{return JSON.parse(localStorage.getItem("pf1")||"null")}catch(e){return null}}
+function save(){try{localStorage.setItem("pf1",JSON.stringify(S))}catch(e){}}
+function go(p){Object.assign(S,p);save();render();window.scrollTo(0,0)}
+function E(s){return encodeURIComponent(s)}
+function plan(k){
+if(S.stage==="c10"){var s=ST[k];return[
+{t:"Understand it (this week)",x:[["a","Read what "+s.n+" really involves: "+s.d,[]],["b","Check what it can lead to: "+s.o,[]],["c","Talk to a Class 11 or 12 student in this stream and ask what is hard about it",[]]]},
+{t:"Test it (this month)",x:[["d","Try one free sample class",[[s.t[0],s.t[1]]]],["e","Talk to one professional in a career this stream leads to",[["Find someone on LinkedIn","https://www.linkedin.com/search/results/people/?keywords="+E(s.n.replace("Science: ",""))]]],["f","Write one honest line: what did I enjoy, what did I dread?",[]]]},
+{t:"Decide (before admissions)",x:[["g","Check which schools or junior colleges near you offer this stream",[]],["h","Pick a Plan B stream and write why, so the choice feels safe",[]],["i","Talk it through with your parents, using your notes from above",[]]]}]}
+var c=C[k],q=E(c.q);return[
+{t:"Explore (weeks 1 to 2)",x:[["try","Do one free 2-hour intro to "+c.c+" and note if you enjoyed it",[["Beginner videos","https://www.youtube.com/results?search_query="+E(c.c)+"+for+beginners"]]],["talk","Message 2 people working as a "+c.q+" and ask what a normal week looks like",[["Find people","https://www.linkedin.com/search/results/people/?keywords="+q]]]]},
+{t:"Learn the foundations (months 1 to 3)",x:c.sk.map(function(s,i){return["sk"+i,"Learn: "+s,[["NPTEL","https://nptel.ac.in/courses"],["Coursera","https://www.coursera.org/search?query="+E(s)]]]})},
+{t:"Build proof (months 3 to 5)",x:c.pr.map(function(s,i){return["pr"+i,"Build: "+s,[]]}).concat([["gh","Put every project on GitHub or a simple portfolio page, with a short write-up",[]]])},
+{t:"Compete and collaborate (months 5 to 7)",x:[["hack","Join one hackathon, even solo, even if you feel underprepared",[["Devfolio","https://devfolio.co/hackathons"],["Unstop","https://unstop.com/hackathons"]]],["comm","Join a club or community and contribute to something with others",[]]]},
+{t:"Get an internship (months 7 to 10)",x:[["res","Write a one-page resume built around your projects",[]],["apply","Apply to 5 internships a week for a month",[["Internshala","https://internshala.com/internships/keywords-"+q],["LinkedIn","https://www.linkedin.com/jobs/search/?keywords="+q+"%20intern"]]],["cold","Message 5 people with a project link and one clear ask",[]]]},
+{t:"Land your first job (final stretch)",x:[["mock","Do 3 mock interviews with a friend or senior",[]],["jobs","Apply to entry-level roles every week",[["LinkedIn Jobs","https://www.linkedin.com/jobs/search/?keywords="+q+"&f_E=2"],["Wellfound","https://wellfound.com/jobs"]]],["ref","Ask two people you have met for referrals",[]]]}]}
+function render(){var A=document.getElementById("app"),h='<div class="brand">Pathfinder</div>';
+if(S.step==="welcome"){h+='<h1>You don’t need a plan yet. Just a starting point.</h1><p class="mute">Tell me where you are. I’ll help you find a direction, then give you one next step at a time until you get there.</p>'+
+'<button class="btn" onclick="go({step:\'quiz\',stage:\'c10\',ans:[],qi:0})"><b>I’m finishing Class 10</b><span class="mute">Help me choose a stream</span></button>'+
+'<div class="btn"><b>I’m in college</b><label class="mute">Which year?<br><select id="yr"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><br><button class="pri" onclick="go({step:\'quiz\',stage:\'col\',year:+document.getElementById(\'yr\').value,ans:[],qi:0})">Find my direction</button> <button class="link" onclick="go({step:\'results\',stage:\'col\',year:+document.getElementById(\'yr\').value,ans:[]})">I already have a goal</button></div>'}
+else if(S.step==="quiz"){var q=Q[S.qi];h+='<p class="mute">Question '+(S.qi+1)+' of '+Q.length+'. No right answers.</p><div class="bar"><i style="width:'+(S.qi/Q.length*100)+'%"></i></div><h2>'+q[0]+'</h2>'+q[1].map(function(o){return'<button class="btn" onclick="ans(\''+o[1]+'\')">'+o[0]+'</button>'}).join("")}
+else if(S.step==="results"){var set=S.stage==="c10"?ST:C,sc=Object.keys(set).map(function(k){var v=0;S.ans.forEach(function(t){v+=set[k].w[t]||0});return[k,v]}).sort(function(a,b){return b[1]-a[1]}),cnt={};S.ans.forEach(function(t){cnt[t]=(cnt[t]||0)+1});
+var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,2).map(function(t){return TN[t]});
+h+='<h2>'+(S.ans.length?'Here’s what fits you':'Pick your goal')+'</h2>'+(top.length?'<p class="mute">You kept choosing things about '+top.join(" and ")+'. That points here. These are starting points to test, not a verdict.</p>':'');
+sc.forEach(function(r,i){var o=set[r[0]];h+='<button class="btn match" onclick="go({step:\'road\',path:\''+r[0]+'\'})"><span class="em">'+o.e+'</span><span><b>'+o.n+(i===0&&S.ans.length?'<span class="tag">best fit</span>':'')+'</b><span class="mute">'+o.d+(o.o?' Leads to: '+o.o:'')+'</span></span></button>'});
+h+='<button class="link" onclick="go({step:\'welcome\'})">Start over</button>'}
+else{var o=(S.stage==="c10"?ST:C)[S.path],P=plan(S.path),st=S.stage==="col"?[0,1,2,4][(S.year||1)-1]:0,tot=0,dn=0,nx=null,ni=-1;
+P.forEach(function(p,i){p.x.forEach(function(t){tot++;if(S.done[S.path+t[0]])dn++;else if(!nx&&i>=st){nx=t;ni=i}})});
+if(!nx)P.forEach(function(p,i){p.x.forEach(function(t){if(!nx&&!S.done[S.path+t[0]]){nx=t;ni=i}})});
+h+='<h2>'+o.e+' '+o.n+'</h2><p class="mute">'+o.d+'</p><div class="bar"><i style="width:'+(dn/tot*100)+'%"></i></div><p class="mute">'+dn+' of '+tot+' steps done</p>';
+if(nx)h+='<div class="here"><h3>You are here. Your next step:</h3><p>'+nx[1]+'</p>'+(nx[2].length?'<div>'+nx[2].map(lk).join(" · ")+'</div>':'')+'<button class="btn2" onclick="tg(\''+nx[0]+'\')">Mark done</button></div>';
+else h+='<div class="here"><h3>Every step is done.</h3><p>Pick a harder project or a new direction and keep going.</p></div>';
+if(S.stage==="col"&&!dn)h+='<div class="note">Starting from year '+S.year+'? I opened the stage that fits. Earlier stages are still there if you skipped any.</div>';
+h+='<div class="trail">'+P.map(function(p,i){var n=p.x.filter(function(t){return S.done[S.path+t[0]]}).length,ok=n===p.x.length;return'<div class="ph'+(i===ni?' cur':ok?' ok':'')+'"><details'+(i===ni?' open':'')+'><summary>'+p.t+' <span class="mute">('+n+'/'+p.x.length+')</span></summary>'+p.x.map(function(t){var d=S.done[S.path+t[0]];return'<label class="t'+(d?' d':'')+'"><input type="checkbox" '+(d?'checked ':'')+'onchange="tg(\''+t[0]+'\')"><span><span class="x">'+t[1]+'</span>'+(t[2].length?'<div class="ls">'+t[2].map(lk).join("")+'</div>':'')+'</span></label>'}).join("")+'</details></div>'}).join("")+'</div>'+
+'<p><button class="link" onclick="go({step:\'results\'})">Compare other options</button> · <button class="link" onclick="if(confirm(\'Clear all progress?\'))go({step:\'welcome\',done:{}})">Reset</button></p>'}
+A.innerHTML=h}
+function lk(l){return'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}
+function ans(t){var a=S.ans.concat([t]);if(a.length>=Q.length)go({ans:a,step:"results"});else go({ans:a,qi:S.qi+1})}
+function tg(id){var k=S.path+id;if(S.done[k])delete S.done[k];else S.done[k]=1;save();render()}
+render();
+</script></body></html>
